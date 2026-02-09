@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .upload-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .upload-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .custom-file-upload {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .custom-file-upload:hover {
+            background: rgba(102,126,234,0.08);
+            border-color: #764ba2;
+        }
+
+        .custom-file-upload input {
+            display: none;
+        }
+
+        .custom-file-upload span {
+            display: block;
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .btn-upload {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-upload:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="upload-card">
+        <h2>Upload Image</h2>
+
+        <form action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data">
+
+            <label class="custom-file-upload">
+                <input type="file" name="file" required>
+                <strong>Click to choose an image</strong>
+                <span>PNG, JPG, JPEG supported</span>
+            </label>
+
+            <button type="submit" class="btn btn-upload">
+                Upload Image
+            </button>
+
+        </form>
+    </div>
+
+</body>
+</html>
